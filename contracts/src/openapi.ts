@@ -2006,7 +2006,9 @@ export const openApiDocument = {
           },
           state: {
             type: 'string',
-            enum: ['received', 'resolved'],
+            enum: ['received', 'resolved', 'unresolved'],
+            description:
+              'unresolved reopens a resolved post: back to received if it was ever received, otherwise posted.',
           },
         },
       },

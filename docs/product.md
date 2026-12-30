@@ -34,7 +34,7 @@ All staff share one admin username and password. The staff view displays post em
 
 ## Post lifecycle and retention
 
-Posts start as `posted`. Staff can mark `received` when an item reaches the office and `resolved` when the matter is closed. Staff can resolve directly from `posted` when no receipt record is needed. Claims and finder responses do not change the post's state automatically.
+Posts start as `posted`. Staff can mark `received` when an item reaches the office and `resolved` when the matter is closed. Staff can resolve directly from `posted` when no receipt record is needed. Staff can reopen a resolved post, which returns it to `received` if it was ever received and otherwise to `posted`. Claims and finder responses do not change the post's state automatically.
 
 The public feed shows only unresolved posts. Resolved posts remain stored, and only staff can list them. A direct link to a resolved post still opens with a clear label, and it does not accept new responses. Staff takedowns disappear from all public views, including direct post and image links.
 

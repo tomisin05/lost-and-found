@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
 import {
   api,
   formatDate,
@@ -27,33 +27,7 @@ export default function PostDetail({ id }: { id: string }) {
       {!post && !error && <p role="status">Loading item…</p>}
       {post && (
         <>
-          <h1>
-            {post.kind === 'lost' ? 'Lost' : 'Found'}: {post.itemType}
-          </h1>
-          {post.photoUrl && (
-            <img
-              className="photo"
-              src={post.photoUrl}
-              alt={`Photo of ${post.itemType}`}
-            />
-          )}
-          {post.description && (
-            <p className="description">{post.description}</p>
-          )}
-          <dl>
-            <dt>Status</dt>
-            <dd>{states[post.state]}</dd>
-            <dt>Location</dt>
-            <dd>{post.location ? locationName(post.location) : 'Unknown'}</dd>
-            {post.eventDate && (
-              <>
-                <dt>Date {post.kind}</dt>
-                <dd>{formatDate(post.eventDate)}</dd>
-              </>
-            )}
-            <dt>Posted</dt>
-            <dd>{formatDate(post.createdAt)}</dd>
-          </dl>
+          <PostInfo post={post} />
           {post.state === 'resolved' ? (
             <p className="notice">This item is no longer taking responses.</p>
           ) : (
@@ -61,6 +35,45 @@ export default function PostDetail({ id }: { id: string }) {
           )}
         </>
       )}
+    </>
+  );
+}
+
+export function PostInfo({
+  post,
+  children,
+}: {
+  post: Post;
+  children?: ReactNode;
+}) {
+  return (
+    <>
+      <h1>
+        {post.kind === 'lost' ? 'Lost' : 'Found'}: {post.itemType}
+      </h1>
+      {post.photoUrl && (
+        <img
+          className="photo"
+          src={post.photoUrl}
+          alt={`Photo of ${post.itemType}`}
+        />
+      )}
+      {post.description && <p className="description">{post.description}</p>}
+      <dl>
+        <dt>Status</dt>
+        <dd>{states[post.state]}</dd>
+        <dt>Location</dt>
+        <dd>{post.location ? locationName(post.location) : 'Unknown'}</dd>
+        {post.eventDate && (
+          <>
+            <dt>Date {post.kind}</dt>
+            <dd>{formatDate(post.eventDate)}</dd>
+          </>
+        )}
+        <dt>Posted</dt>
+        <dd>{formatDate(post.createdAt)}</dd>
+        {children}
+      </dl>
     </>
   );
 }
