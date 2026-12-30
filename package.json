@@ -17,7 +17,7 @@
     "build": "npm run build --workspaces --if-present",
     "db:migrate": "npm run db:migrate -w backend",
     "db:seed": "npm run db:seed -w backend",
-    "test": "npm run test -w backend"
+    "test": "npm run test --workspaces --if-present"
   },
   "devDependencies": {
     "node": "22.24.0",

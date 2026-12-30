@@ -1,6 +1,6 @@
 # Potomac Heights lost and found
 
-Mobile-first lost-and-found application for Potomac Heights. This repository currently contains the API foundation, Swagger UI and initial local SQL schema. Product screens, authentication, post writes and uploads are not implemented.
+Mobile-first lost-and-found application for Potomac Heights. This repository contains the resident screens, the API foundation, Swagger UI and the initial local SQL schema. The post, response and upload endpoints behind the screens, and all staff features, are not implemented yet.
 
 ## Development
 
@@ -15,7 +15,7 @@ npm run dev
 
 On Windows PowerShell, use `npm.cmd` if the installed `npm.ps1` wrapper reports access or execution-policy errors.
 
-Open http://127.0.0.1:5173 for the neutral React placeholder. The local Hono Worker runs on http://127.0.0.1:8787. GET /api/health returns `{"status":"ok"}` through either the Worker or Vite proxy. No cloud account or credentials are needed.
+Open http://127.0.0.1:5173 for the resident screens. Until the post endpoints exist, the lists appear empty and submitting shows a "not ready yet" message. The local Hono Worker runs on http://127.0.0.1:8787. GET /api/health returns `{"status":"ok"}` through either the Worker or Vite proxy. No cloud account or credentials are needed.
 
 ```sh
 npm run lint
@@ -47,4 +47,4 @@ The owner's decisions supersede conflicting proposals in the supplied PDFs. The 
 
 ## API development
 
-Open http://127.0.0.1:5173/api/docs or http://127.0.0.1:8787/api/docs for Swagger UI. The specification is at /api/openapi.json. Health and GET /api/v1/locations work; PLANNED endpoints return 501 and perform no action. Swagger assets require internet access. Run `npm test` for API and schema tests. See [API and database guide](docs/api-and-database.md).
+Open http://127.0.0.1:5173/api/docs or http://127.0.0.1:8787/api/docs for Swagger UI. The specification is at /api/openapi.json. Health and GET /api/v1/locations work; PLANNED endpoints return 501 and perform no action. Swagger assets require internet access. Run `npm test` for frontend, API and schema tests. See [API and database guide](docs/api-and-database.md).

@@ -40,7 +40,7 @@ R2's included allowance is not a provider-enforced zero-dollar cap. Application 
 - Public list, detail and photo routes reveal no stored email or private response data. Staff routes reject unauthenticated requests. Shared credentials and raw session tokens never appear in browser source or logs.
 - Multiple claims remain visible to staff. Claims do not reserve an item or change its state. Resolved and hidden posts reject new responses.
 - Staff can mark received/resolved, correct content, remove photos and hide posts. Hidden direct URLs and image URLs stop serving content on subsequent requests.
-- Resolved posts remain stored and available in the resolved filter; no scheduled expiry runs. A confirmed semester reset clears previous-semester content and media with retryable cleanup.
+- Resolved posts remain stored and listed only in the staff resolved filter; the public feed never returns them; no scheduled expiry runs. A confirmed semester reset clears previous-semester content and media with retryable cleanup.
 - Login rate limits, logout, expiry, password rotation and CSRF protection work. Audit records identify the shared account without claiming individual attribution.
 - Mobile camera/library input, accessible labels, keyboard navigation, small screens, upload retry, database outage and exhausted quotas have usable states.
 
