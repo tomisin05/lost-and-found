@@ -116,7 +116,7 @@ export const openApiDocument = {
     },
     '/api/v1/posts': {
       get: {
-        summary: 'Browse public posts [PLANNED]',
+        summary: 'Browse unresolved public posts [PLANNED]',
         operationId: 'get__api_v1_posts',
         tags: ['Public'],
         description:
@@ -220,15 +220,6 @@ export const openApiDocument = {
             schema: {
               type: 'string',
               maxLength: 100,
-            },
-          },
-          {
-            name: 'state',
-            in: 'query',
-            schema: {
-              type: 'string',
-              enum: ['unresolved', 'resolved'],
-              default: 'unresolved',
             },
           },
           {

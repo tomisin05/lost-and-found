@@ -40,22 +40,22 @@ Post transitions are posted -> received -> resolved, with posted -> resolved als
 
 Routes use /api/v1 and structured JSON errors with code, message, field errors where relevant, and request ID. Feed queries use cursor pagination and a bounded page size. Dates cannot be in the future. Apply explicit length limits to descriptions and private details.
 
-| Method and route                             | Behavior                                                                                           |
-| -------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| GET /locations                               | Active dropdown entries.                                                                           |
-| GET /posts?kind=&location=&q=&state=&cursor= | Public feed; default unresolved, explicit resolved filter, never hidden records.                   |
-| GET /posts/:id                               | Public safe fields for visible posts, including resolved status.                                   |
-| POST /posts                                  | Multipart fields and optional photo; validate and publish immediately. Require an idempotency key. |
-| GET /posts/:id/photo                         | Stream stored photo only if post is publicly visible and photo exists.                             |
-| POST /posts/:id/responses                    | Store a claim or finder response immediately; email required, no notification.                     |
-| POST /admin/login                            | Shared credentials -> session cookie.                                                              |
-| POST /admin/logout                           | Invalidate session and clear cookie.                                                               |
-| GET /admin/session                           | Current session state for staff UI.                                                                |
-| GET /admin/posts; GET /admin/posts/:id       | Staff views including emails, all responses and hidden records.                                    |
-| PATCH /admin/posts/:id                       | Staff correction of public fields or status, with audit event.                                     |
-| DELETE /admin/posts/:id/photo                | Remove photo visibility immediately and enqueue object deletion.                                   |
-| POST /admin/posts/:id/hide                   | Immediate public takedown, including image access; queue image deletion.                           |
-| POST /admin/semesters/reset                  | Explicit confirmed semester reset; invalidate prior public access and clean up prior content.      |
+| Method and route                       | Behavior                                                                                           |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| GET /locations                         | Active dropdown entries.                                                                           |
+| GET /posts?kind=&location=&q=&cursor=  | Public feed; unresolved posts only, never resolved or hidden records.                              |
+| GET /posts/:id                         | Public safe fields for visible posts, including resolved status.                                   |
+| POST /posts                            | Multipart fields and optional photo; validate and publish immediately. Require an idempotency key. |
+| GET /posts/:id/photo                   | Stream stored photo only if post is publicly visible and photo exists.                             |
+| POST /posts/:id/responses              | Store a claim or finder response immediately; email required, no notification.                     |
+| POST /admin/login                      | Shared credentials -> session cookie.                                                              |
+| POST /admin/logout                     | Invalidate session and clear cookie.                                                               |
+| GET /admin/session                     | Current session state for staff UI.                                                                |
+| GET /admin/posts; GET /admin/posts/:id | Staff views including emails, all responses, hidden records and a resolved filter.                 |
+| PATCH /admin/posts/:id                 | Staff correction of public fields or status, with audit event.                                     |
+| DELETE /admin/posts/:id/photo          | Remove photo visibility immediately and enqueue object deletion.                                   |
+| POST /admin/posts/:id/hide             | Immediate public takedown, including image access; queue image deletion.                           |
+| POST /admin/semesters/reset            | Explicit confirmed semester reset; invalidate prior public access and clean up prior content.      |
 
 There are no draft-verification, email-notification, magic-link management, or email-retry endpoints. Residents do not edit posts through an unverified email address; staff handles corrections.
 

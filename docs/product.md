@@ -36,7 +36,7 @@ All staff share one admin username and password. The staff view displays post em
 
 Posts start as `posted`. Staff can mark `received` when an item reaches the office and `resolved` when the matter is closed. Staff can resolve directly from `posted` when no receipt record is needed. Claims and finder responses do not change the post's state automatically.
 
-The default public feed shows unresolved posts. Resolved posts remain stored and appear in a resolved filter with a clear label; they do not accept new responses. Staff takedowns disappear from all public views, including direct post and image links.
+The public feed shows only unresolved posts. Resolved posts remain stored, and only staff can list them. A direct link to a resolved post still opens with a clear label, and it does not accept new responses. Staff takedowns disappear from all public views, including direct post and image links.
 
 Unresolved and resolved records remain stored during the semester. The MVP has no automatic expiry or deletion schedule. Semester rollover is a staff maintenance action that clears the previous semester's posts, responses and photos to start fresh. It requires an explicit staff confirmation and is not triggered by a calendar date.
 
@@ -44,12 +44,12 @@ Unresolved and resolved records remain stored during the semester. The MVP has n
 
 | Area      | Required behavior                                                                                                                                                                                                                                                |
 | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Feed      | Mobile lost/found views, item/location filters, newest-first order, resolved filter, shareable detail URLs, loading/empty/error states.                                                                                                                          |
+| Feed      | Mobile lost/found views, item/location filters, newest-first order, unresolved posts only, shareable detail URLs, loading/empty/error states.                                                                                                                    |
 | Forms     | Email required, exact gmu.edu domain check, immediate publication, required found location, optional lost location, optional photo up to 10 MB, clear validation and duplicate-submit protection.                                                                |
 | Location  | Dropdown uses a configurable list of building locations and their assigned room numbers. The owner supplies the authoritative inventory; production labels are loaded from that list. Shared-space room numbers are location data, not resident identity fields. |
 | Privacy   | Public API never returns emails or private response details. Staff endpoints require an authenticated session.                                                                                                                                                   |
 | Claims    | Multiple claims allowed; staff sees all. Claims do not prove ownership or reserve an item.                                                                                                                                                                       |
-| Staff     | Shared login, view private contacts, change status, remove photos, take down posts. No pickup scheduling or individual staff account management.                                                                                                                 |
+| Staff     | Shared login, resolved filter, view private contacts, change status, remove photos, take down posts. No pickup scheduling or individual staff account management.                                                                                                |
 | Retention | No timed expiry; explicit semester reset removes previous-semester content and media.                                                                                                                                                                            |
 | Mobile    | Usable on small screens, touch, keyboard and screen readers; clear upload progress and retry behavior on slow connections.                                                                                                                                       |
 
