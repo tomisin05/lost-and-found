@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import Feed from './Feed';
 import PostDetail from './PostDetail';
 import PostForm from './PostForm';
+import Staff from './Staff';
 
 // Hash routes give shareable links without a router or server rewrites.
 const readRoute = (hash = window.location.hash) => {
@@ -38,7 +39,8 @@ export default function App() {
       </main>
       <footer>
         Posts and photos are public. Only staff can see your email, which isn’t
-        verified. Everything is cleared at the end of the semester.
+        verified. Everything is cleared at the end of the semester.{' '}
+        <a href="#/staff">Staff sign in</a>
       </footer>
     </>
   );
@@ -46,6 +48,8 @@ export default function App() {
 
 function Screen({ path, query }: { path: string; query: string }) {
   if (path === '/') return <Feed query={query} />;
+  if (path === '/staff' || path.startsWith('/staff/'))
+    return <Staff path={path} query={query} />;
   if (path === '/report/lost') return <PostForm key="lost" kind="lost" />;
   if (path === '/report/found') return <PostForm key="found" kind="found" />;
   const id = path.match(/^\/posts\/([^/]+)$/)?.[1];

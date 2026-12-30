@@ -18,7 +18,27 @@ export type Post = {
   createdAt: string;
   photoUrl?: string | null;
 };
-export type PostPage = { items: Post[]; nextCursor: string | null };
+export type StaffPost = {
+  post: Post;
+  reporterEmail: string;
+  hiddenAt?: string | null;
+  responses: {
+    id: string;
+    kind: 'claim' | 'finder_response';
+    email: string;
+    privateDetail?: string | null;
+    createdAt: string;
+  }[];
+};
+export type Page<T> = { items: T[]; nextCursor: string | null };
+export type Session = {
+  authenticated: boolean;
+  expiresAt: string;
+  csrfToken: string;
+};
+
+/** Window event sent when the server rejects the staff session. */
+export const SIGNED_OUT = 'staff-signed-out';
 
 export const NOT_READY =
   'This part of the site isn’t ready yet. Please visit the Potomac Heights office for help.';
@@ -31,7 +51,8 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
     throw new Error('Could not connect. Check your internet and try again.');
   }
   const body = await response.json().catch(() => null);
-  if (response.ok && body) return body as T;
+  if (response.ok && (body || response.status === 204)) return body as T;
+  if (response.status === 401) window.dispatchEvent(new Event(SIGNED_OUT));
   if (response.status === 501) throw new Error(NOT_READY);
   throw new Error(
     body?.message ?? 'Something went wrong. Please try again in a moment.',

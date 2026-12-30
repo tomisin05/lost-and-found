@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { api, formatDate, GMU_EMAIL } from './api';
+import { api, formatDate, GMU_EMAIL, SIGNED_OUT } from './api';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -13,6 +13,19 @@ it('accepts only exact gmu.edu addresses', () => {
 
 it('keeps date-only values on the same day', () => {
   expect(formatDate('2026-12-29')).toBe('Dec 29');
+});
+
+it('accepts empty success and announces an expired staff session', async () => {
+  const signedOut = vi.fn();
+  const target = new EventTarget();
+  target.addEventListener(SIGNED_OUT, signedOut);
+  vi.stubGlobal('window', target);
+  vi.stubGlobal('fetch', async () => new Response(null, { status: 204 }));
+  await expect(api('/admin/logout')).resolves.toBeNull();
+  expect(signedOut).not.toHaveBeenCalled();
+  vi.stubGlobal('fetch', async () => new Response('{}', { status: 401 }));
+  await expect(api('/admin/posts')).rejects.toThrow();
+  expect(signedOut).toHaveBeenCalledOnce();
 });
 
 it('turns failures into readable errors', async () => {

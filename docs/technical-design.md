@@ -34,7 +34,7 @@ Use opaque random IDs, UTC timestamps, foreign keys and parameterized SQL. The i
 
 Index active feed queries by semester/state/hidden_at/kind/created_at and location, responses by post_id, and session expiry. Public response serializers explicitly select safe fields: item type, description, shared-space location, event date, status, timestamps and photo route. Never serialize reporter_email or response details publicly.
 
-Post transitions are posted -> received -> resolved, with posted -> resolved also allowed for staff closure. Repeated identical status requests are idempotent. Hidden state is independent of resolution. Reject responses to resolved, hidden or removed posts. Record state changes and audit events atomically. Claims do not trigger custody or resolution changes.
+Post transitions are posted -> received -> resolved, with posted -> resolved also allowed for staff closure. Staff can reopen a resolved post by sending state unresolved: clear resolved_at and return the post to received if received_at is set, otherwise posted. Repeated identical status requests are idempotent. Hidden state is independent of resolution. Reject responses to resolved, hidden or removed posts. Record state changes and audit events atomically. Claims do not trigger custody or resolution changes.
 
 ## API contract
 

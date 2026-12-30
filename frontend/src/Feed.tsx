@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   api,
   formatDate,
@@ -6,22 +6,30 @@ import {
   NOT_READY,
   useApi,
   type Location,
+  type Page,
   type Post,
-  type PostPage,
+  type StaffPost,
 } from './api';
 
-export default function Feed({ query }: { query: string }) {
+export default function Feed({
+  query,
+  staff = false,
+}: {
+  query: string;
+  staff?: boolean;
+}) {
   const params = new URLSearchParams(query);
   const kind = params.get('kind') === 'lost' ? 'lost' : 'found';
   const location = params.get('location') ?? '';
   const q = params.get('q') ?? '';
+  const state = staff && params.get('state') === 'resolved' ? 'resolved' : '';
   const locations = useApi<{ items: Location[] }>('/locations');
 
   const link = (changes: Record<string, string>) => {
-    const next = new URLSearchParams({ kind, q, location });
+    const next = new URLSearchParams({ kind, q, location, state });
     for (const [key, value] of Object.entries(changes)) next.set(key, value);
     for (const [key, value] of [...next]) if (!value) next.delete(key);
-    return `#/?${next}`;
+    return `#/${staff ? 'staff' : ''}?${next}`;
   };
   const go = (changes: Record<string, string>) => {
     window.location.assign(link(changes));
@@ -30,18 +38,25 @@ export default function Feed({ query }: { query: string }) {
   const request = new URLSearchParams({ kind });
   if (q) request.set('q', q);
   if (location) request.set('location', location);
+  if (state) request.set('state', state);
 
   return (
     <>
-      <h1>Lost something? Found something?</h1>
-      <div className="actions">
-        <a className="button" href="#/report/lost">
-          Report lost
-        </a>
-        <a className="button secondary" href="#/report/found">
-          Report found
-        </a>
-      </div>
+      {staff ? (
+        <h1>Staff item list</h1>
+      ) : (
+        <>
+          <h1>Lost something? Found something?</h1>
+          <div className="actions">
+            <a className="button" href="#/report/lost">
+              Report lost
+            </a>
+            <a className="button secondary" href="#/report/found">
+              Report found
+            </a>
+          </div>
+        </>
+      )}
 
       <nav className="tabs" aria-label="Item lists">
         {(['found', 'lost'] as const).map((tab) => (
@@ -88,16 +103,27 @@ export default function Feed({ query }: { query: string }) {
             </option>
           ))}
         </select>
+        {staff && (
+          <select
+            aria-label="Status"
+            value={state}
+            onChange={(event) => go({ state: event.target.value })}
+          >
+            <option value="">Open items</option>
+            <option value="resolved">Resolved items</option>
+          </select>
+        )}
       </form>
 
-      <Results key={`${request}`} query={`${request}`} />
+      <Results key={`${request}`} query={`${request}`} staff={staff} />
     </>
   );
 }
 
-function Results({ query }: { query: string }) {
-  const first = useApi<PostPage>(`/posts?${query}`);
-  const [more, setMore] = useState<PostPage[]>([]);
+function Results({ query, staff }: { query: string; staff: boolean }) {
+  const path = staff ? '/admin/posts' : '/posts';
+  const first = useApi<Page<Post | StaffPost>>(`${path}?${query}`);
+  const [more, setMore] = useState<Page<Post | StaffPost>[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -126,7 +152,7 @@ function Results({ query }: { query: string }) {
     try {
       const next = new URLSearchParams(query);
       next.set('cursor', cursor!);
-      const page = await api<PostPage>(`/posts?${next}`);
+      const page = await api<Page<Post | StaffPost>>(`${path}?${next}`);
       setMore((previous) => [...previous, page]);
     } catch (caught) {
       setError((caught as Error).message);
@@ -137,9 +163,20 @@ function Results({ query }: { query: string }) {
   return (
     <>
       <ul className="posts">
-        {posts.map((post) => (
-          <PostRow key={post.id} post={post} />
-        ))}
+        {posts.map((item) =>
+          'post' in item ? (
+            <PostRow key={item.post.id} post={item.post} base="#/staff/posts/">
+              <small>
+                {item.responses.length}{' '}
+                {item.responses.length === 1 ? 'response' : 'responses'}, from{' '}
+                {item.reporterEmail}
+              </small>
+              {item.hiddenAt && <small className="error">Taken down</small>}
+            </PostRow>
+          ) : (
+            <PostRow key={item.id} post={item} base="#/posts/" />
+          ),
+        )}
       </ul>
       {error && (
         <p className="error" role="alert">
@@ -157,7 +194,7 @@ function Results({ query }: { query: string }) {
 
 function Empty({ query }: { query: string }) {
   const params = new URLSearchParams(query);
-  const items = `${params.get('kind')} items`;
+  const items = `${params.has('state') ? 'resolved ' : ''}${params.get('kind')} items`;
   return (
     <div className="notice" role="status">
       {params.has('q') || params.has('location')
@@ -167,10 +204,18 @@ function Empty({ query }: { query: string }) {
   );
 }
 
-function PostRow({ post }: { post: Post }) {
+function PostRow({
+  post,
+  base,
+  children,
+}: {
+  post: Post;
+  base: string;
+  children?: ReactNode;
+}) {
   return (
     <li>
-      <a href={`#/posts/${encodeURIComponent(post.id)}`}>
+      <a href={`${base}${encodeURIComponent(post.id)}`}>
         {post.photoUrl && <img src={post.photoUrl} alt="" loading="lazy" />}
         <span>
           <strong>{post.itemType}</strong>
@@ -181,6 +226,7 @@ function PostRow({ post }: { post: Post }) {
           {post.state === 'received' && (
             <small className="state">At the office</small>
           )}
+          {children}
         </span>
       </a>
     </li>
