@@ -1,0 +1,23 @@
+{
+  "name": "@lost-found/frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@lost-found/contracts": "*"
+  },
+  "devDependencies": {
+    "vite": "8.4.6",
+    "@vitejs/plugin-react": "6.4.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/node": "^22.0.0"
+  }
+}

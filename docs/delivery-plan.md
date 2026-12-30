@@ -10,11 +10,11 @@ Use Cloudflare Pages, Workers Free, D1 Free and R2 Standard within the account's
 
 Published allowances below were checked on 29 December 2026. They describe provider limits, not unlimited free capacity.
 
-| Service | Included allowance and implementation consequence |
-| --- | --- |
-| Workers Free | 100,000 requests/day with a CPU limit. Keep request processing bounded and measure authentication and photo parsing in the deployed runtime. [Pricing](https://developers.cloudflare.com/workers/platform/pricing/). |
-| D1 Free | 5 million rows read/day, 100,000 rows written/day, 5 GB account-wide, maximum 500 MB per free database. Index feed queries and paginate. [Pricing](https://developers.cloudflare.com/d1/platform/pricing/), [limits](https://developers.cloudflare.com/d1/platform/limits/). |
-| R2 Standard | 10 GB-month storage, 1 million Class A operations and 10 million Class B operations per month. These allowances are shared with other projects in the existing account. Overage is billable. [Pricing](https://developers.cloudflare.com/r2/pricing/). |
+| Service      | Included allowance and implementation consequence                                                                                                                                                                                                                            |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Workers Free | 100,000 requests/day with a CPU limit. Keep request processing bounded and measure authentication and photo parsing in the deployed runtime. [Pricing](https://developers.cloudflare.com/workers/platform/pricing/).                                                         |
+| D1 Free      | 5 million rows read/day, 100,000 rows written/day, 5 GB account-wide, maximum 500 MB per free database. Index feed queries and paginate. [Pricing](https://developers.cloudflare.com/d1/platform/pricing/), [limits](https://developers.cloudflare.com/d1/platform/limits/). |
+| R2 Standard  | 10 GB-month storage, 1 million Class A operations and 10 million Class B operations per month. These allowances are shared with other projects in the existing account. Overage is billable. [Pricing](https://developers.cloudflare.com/r2/pricing/).                       |
 
 The application's operating budget is $0. Configure storage and request budgets below the remaining free allowances, count uploads/deletions/reads and retries, and refuse new uploads or image reads when the application budget is exhausted. Track account-wide usage, including existing projects, and disable photo operations when insufficient allowance remains. Budget controls must apply to every route and cleanup job that accesses R2. Do not expose a public bucket URL that bypasses those controls.
 

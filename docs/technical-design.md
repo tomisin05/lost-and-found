@@ -18,19 +18,19 @@ Audit entries identify the shared admin and time, not a named RA or CD. No indiv
 
 ## State and data model
 
-Use opaque random IDs, UTC timestamps, foreign keys and parameterized SQL. The tables below define the logical schema; implementation creates SQL migrations from it.
+Use opaque random IDs, UTC timestamps, foreign keys and parameterized SQL. The initial migration is database/migrations/0001_initial.sql. The database enforces at most one active semester; initialization and the future reset transaction ensure one exists. See api-and-database.md for implementation status.
 
-| Table | Fields and constraints |
-| --- | --- |
-| semesters | id, label, active; exactly one active semester. |
-| locations | id, unique slug, label, optional shared-space room_number, active. Seed the owner's supplied location inventory. |
-| posts | id, semester_id FK, kind (lost/found), item_type, optional description, location_id FK, optional event_date, reporter_email, state (posted/received/resolved), hidden_at, created_at, updated_at, received_at, resolved_at. Found requires a location. |
-| responses | id, post_id FK, kind (claim/finder_response), email, optional private_detail, created_at. Claims target found posts; finder responses target lost posts. No verification fields. |
-| media | id, unique post_id FK, unique private object_key, MIME type, byte_count, width, height, created_at. One photo per post; byte_count <= 10,000,000. |
-| admin_sessions | id, unique token_hash, created_at, expires_at. No raw session tokens in SQL. |
-| staff_events | id, action, nullable post_id, actor='shared_admin', timestamp, minimal non-sensitive metadata. |
-| idempotency_keys | key, operation, request_digest, resulting_resource_id, expires_at. Prevent duplicate submissions from retries. |
-| media_cleanup | object_key, status, attempts, next_attempt_at. Retry failed object deletion and clean up orphan uploads. |
+| Table            | Fields and constraints                                                                                                                                                                                                                                 |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| semesters        | id, label, active; exactly one active semester.                                                                                                                                                                                                        |
+| locations        | id, unique slug, label, optional shared-space room_number, active. Seed the owner's supplied location inventory.                                                                                                                                       |
+| posts            | id, semester_id FK, kind (lost/found), item_type, optional description, location_id FK, optional event_date, reporter_email, state (posted/received/resolved), hidden_at, created_at, updated_at, received_at, resolved_at. Found requires a location. |
+| responses        | id, post_id FK, kind (claim/finder_response), email, optional private_detail, created_at. Claims target found posts; finder responses target lost posts. No verification fields.                                                                       |
+| media            | id, unique post_id FK, unique private object_key, MIME type, byte_count, width, height, created_at. One photo per post; byte_count <= 10,000,000.                                                                                                      |
+| admin_sessions   | id, unique token_hash, created_at, expires_at. No raw session tokens in SQL.                                                                                                                                                                           |
+| staff_events     | id, action, nullable post_id, actor='shared_admin', timestamp, minimal non-sensitive metadata.                                                                                                                                                         |
+| idempotency_keys | key, operation, request_digest, resulting_resource_id, expires_at. Prevent duplicate submissions from retries.                                                                                                                                         |
+| media_cleanup    | object_key, status, attempts, next_attempt_at. Retry failed object deletion and clean up orphan uploads.                                                                                                                                               |
 
 Index active feed queries by semester/state/hidden_at/kind/created_at and location, responses by post_id, and session expiry. Public response serializers explicitly select safe fields: item type, description, shared-space location, event date, status, timestamps and photo route. Never serialize reporter_email or response details publicly.
 
@@ -40,22 +40,22 @@ Post transitions are posted -> received -> resolved, with posted -> resolved als
 
 Routes use /api/v1 and structured JSON errors with code, message, field errors where relevant, and request ID. Feed queries use cursor pagination and a bounded page size. Dates cannot be in the future. Apply explicit length limits to descriptions and private details.
 
-| Method and route | Behavior |
-| --- | --- |
-| GET /locations | Active dropdown entries. |
-| GET /posts?kind=&location=&q=&state=&cursor= | Public feed; default unresolved, explicit resolved filter, never hidden records. |
-| GET /posts/:id | Public safe fields for visible posts, including resolved status. |
-| POST /posts | Multipart fields and optional photo; validate and publish immediately. Require an idempotency key. |
-| GET /posts/:id/photo | Stream stored photo only if post is publicly visible and photo exists. |
-| POST /posts/:id/responses | Store a claim or finder response immediately; email required, no notification. |
-| POST /admin/login | Shared credentials -> session cookie. |
-| POST /admin/logout | Invalidate session and clear cookie. |
-| GET /admin/session | Current session state for staff UI. |
-| GET /admin/posts; GET /admin/posts/:id | Staff views including emails, all responses and hidden records. |
-| PATCH /admin/posts/:id | Staff correction of public fields or status, with audit event. |
-| DELETE /admin/posts/:id/photo | Remove photo visibility immediately and enqueue object deletion. |
-| POST /admin/posts/:id/hide | Immediate public takedown, including image access; queue image deletion. |
-| POST /admin/semesters/reset | Explicit confirmed semester reset; invalidate prior public access and clean up prior content. |
+| Method and route                             | Behavior                                                                                           |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| GET /locations                               | Active dropdown entries.                                                                           |
+| GET /posts?kind=&location=&q=&state=&cursor= | Public feed; default unresolved, explicit resolved filter, never hidden records.                   |
+| GET /posts/:id                               | Public safe fields for visible posts, including resolved status.                                   |
+| POST /posts                                  | Multipart fields and optional photo; validate and publish immediately. Require an idempotency key. |
+| GET /posts/:id/photo                         | Stream stored photo only if post is publicly visible and photo exists.                             |
+| POST /posts/:id/responses                    | Store a claim or finder response immediately; email required, no notification.                     |
+| POST /admin/login                            | Shared credentials -> session cookie.                                                              |
+| POST /admin/logout                           | Invalidate session and clear cookie.                                                               |
+| GET /admin/session                           | Current session state for staff UI.                                                                |
+| GET /admin/posts; GET /admin/posts/:id       | Staff views including emails, all responses and hidden records.                                    |
+| PATCH /admin/posts/:id                       | Staff correction of public fields or status, with audit event.                                     |
+| DELETE /admin/posts/:id/photo                | Remove photo visibility immediately and enqueue object deletion.                                   |
+| POST /admin/posts/:id/hide                   | Immediate public takedown, including image access; queue image deletion.                           |
+| POST /admin/semesters/reset                  | Explicit confirmed semester reset; invalidate prior public access and clean up prior content.      |
 
 There are no draft-verification, email-notification, magic-link management, or email-retry endpoints. Residents do not edit posts through an unverified email address; staff handles corrections.
 
@@ -85,3 +85,5 @@ Database and object-store failures show actionable errors. Provide a simple offi
 - docs/: implementation specifications.
 
 Local development uses Wrangler's local D1/R2 support. The repository uses npm workspaces and one root package-lock.json. Frontend and backend use separate TypeScript configurations for browser and Workers environments. contracts/ is a shared TypeScript package for public API types and runtime validation schemas; it contains no server secrets or database models. CI initially checks formatting, linting, typechecking and builds. Migration and behavior tests are added with the corresponding features. See [Scaffolding specification](scaffolding.md) for the initial boilerplate boundary.
+
+The schema also includes reset_jobs for durable reset progress and csrf_token_hash on admin_sessions. GET /api/v1/admin/semesters/reset/{id} is the planned progress endpoint. The reset handler must activate the next semester and create its job atomically; its cleanup worker is not implemented.

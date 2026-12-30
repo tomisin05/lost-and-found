@@ -42,16 +42,16 @@ Unresolved and resolved records remain stored during the semester. The MVP has n
 
 ## Acceptance criteria
 
-| Area | Required behavior |
-| --- | --- |
-| Feed | Mobile lost/found views, item/location filters, newest-first order, resolved filter, shareable detail URLs, loading/empty/error states. |
-| Forms | Email required, exact gmu.edu domain check, immediate publication, required found location, optional lost location, optional photo up to 10 MB, clear validation and duplicate-submit protection. |
-| Location | Dropdown uses a configurable list of building locations and their assigned room numbers. The owner supplies the authoritative inventory; production labels are loaded from that list. Shared-space room numbers are location data, not resident identity fields. |
-| Privacy | Public API never returns emails or private response details. Staff endpoints require an authenticated session. |
-| Claims | Multiple claims allowed; staff sees all. Claims do not prove ownership or reserve an item. |
-| Staff | Shared login, view private contacts, change status, remove photos, take down posts. No pickup scheduling or individual staff account management. |
-| Retention | No timed expiry; explicit semester reset removes previous-semester content and media. |
-| Mobile | Usable on small screens, touch, keyboard and screen readers; clear upload progress and retry behavior on slow connections. |
+| Area      | Required behavior                                                                                                                                                                                                                                                |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Feed      | Mobile lost/found views, item/location filters, newest-first order, resolved filter, shareable detail URLs, loading/empty/error states.                                                                                                                          |
+| Forms     | Email required, exact gmu.edu domain check, immediate publication, required found location, optional lost location, optional photo up to 10 MB, clear validation and duplicate-submit protection.                                                                |
+| Location  | Dropdown uses a configurable list of building locations and their assigned room numbers. The owner supplies the authoritative inventory; production labels are loaded from that list. Shared-space room numbers are location data, not resident identity fields. |
+| Privacy   | Public API never returns emails or private response details. Staff endpoints require an authenticated session.                                                                                                                                                   |
+| Claims    | Multiple claims allowed; staff sees all. Claims do not prove ownership or reserve an item.                                                                                                                                                                       |
+| Staff     | Shared login, view private contacts, change status, remove photos, take down posts. No pickup scheduling or individual staff account management.                                                                                                                 |
+| Retention | No timed expiry; explicit semester reset removes previous-semester content and media.                                                                                                                                                                            |
+| Mobile    | Usable on small screens, touch, keyboard and screen readers; clear upload progress and retry behavior on slow connections.                                                                                                                                       |
 
 ## Out of scope
 

@@ -1,0 +1,15 @@
+{
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "lost-found-local",
+      "database_id": "local-only-lost-found",
+      "migrations_dir": "../database/migrations",
+    },
+  ],
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "potomac-heights-lost-and-found-api-local",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-29",
+  "send_metrics": false,
+}

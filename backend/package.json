@@ -1,0 +1,24 @@
+{
+  "name": "@lost-found/backend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --config wrangler.local.jsonc --local --ip 127.0.0.1 --port 8787",
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "db:migrate": "wrangler d1 migrations apply DB --config wrangler.local.jsonc --local",
+    "db:seed": "wrangler d1 execute DB --config wrangler.local.jsonc --local --file ../database/seeds/local.sql",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@hono/swagger-ui": "0.6.6",
+    "@lost-found/contracts": "*",
+    "hono": "^4.10.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251201.0",
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
+  }
+}

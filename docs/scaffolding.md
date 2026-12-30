@@ -1,4 +1,4 @@
-# Repository and boilerplate specification
+﻿# Repository and boilerplate specification
 
 ## Scope
 
@@ -11,7 +11,7 @@ lost-and-found/
   package.json                 # Private npm workspace and root scripts
   package-lock.json            # One lockfile for all packages
   tsconfig.base.json           # Shared strict TypeScript settings
-  eslint.config.js             # Linting for workspace TypeScript/React
+  eslint.config.mjs             # Linting for workspace TypeScript/React
   .prettierrc.json              # Shared formatting rules
   .gitignore                   # Dependencies, builds, local state and secrets
   .env.example                 # Documented non-secret configuration placeholders
@@ -77,4 +77,4 @@ Example environment files contain names and safe placeholders only. Ignore actua
 - No live cloud account, secret, migration, product screen or external service is required to run the boilerplate.
 - The README documents setup commands, package responsibilities and what is intentionally not implemented.
 
-This document defines the next stage. The current documentation update does not create or implement this structure.
+The boilerplate stage is complete. The next API foundation stage adds Swagger UI, the API contract, local SQL migrations and a working locations endpoint. See api-and-database.md. Product write endpoints and screens remain unimplemented.
