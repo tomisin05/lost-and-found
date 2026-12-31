@@ -1,0 +1,93 @@
+
+--- 2026-12-30T23:23:42.716Z debug
+🪵  Writing logs to "C:\Users\tomis\Downloads\lost-and-found\.tmp-config\logs\wrangler-2026-12-30_23-23-42_714.log"
+---
+
+--- 2026-12-30T23:23:42.715Z debug
+.env file not found at "C:\Users\tomis\Downloads\lost-and-found\backend\.env". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-12-30T23:23:42.720Z debug
+.env file not found at "C:\Users\tomis\Downloads\lost-and-found\backend\.env.local". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-12-30T23:23:42.767Z log
+
+ ⛅️ wrangler 4.177.0
+────────────────────
+---
+
+--- 2026-12-30T23:23:43.068Z warn
+▲ [WARNING] USE `cf`, THE CLOUDFLARE CLI
+
+  `cf` 1.0 is now Cloudflare's recommended default CLI.
+  Use it alongside Wrangler for account and platform resource tasks, and find commands in plain language.
+  For Workers, `cf` offers typed configuration and reusable builds.
+  
+  Global install (`npm install -g cf@latest`) or read-only migration preview (`npx cf migrate --dry-run`).
+  Each option requires explicit user approval before running or installing `cf` or changing the project.
+  Read the docs at https://developers.cloudflare.com/cf/
+  Set WRANGLER_HIDE_BANNER=true to hide the Wrangler banner.
+
+
+---
+
+--- 2026-12-30T23:23:43.119Z debug
+Metrics dispatcher: Dispatching disabled - would have sent {"deviceId":"3247ec4d-38f0-4aee-be9d-044204d6a083","event":"wrangler command started","timestamp":1798673023119,"properties":{"amplitude_session_id":1798673023101,"amplitude_event_id":0,"wranglerVersion":"4.177.0","wranglerMajorVersion":4,"wranglerMinorVersion":177,"wranglerPatchVersion":0,"osPlatform":"Windows","osVersion":"Windows 11 Home","nodeVersion":22,"packageManager":"npm","isFirstUsage":false,"configFileType":"jsonc","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":true,"agent":"codex","argsUsed":["config","dryRun","outdir"],"argsCombination":"config, dryRun, outdir","sanitizedCommand":"deploy","sanitizedArgs":{"dryRun":true,"path":null},"currentAgentSkillsInstalled":null}}.
+---
+
+--- 2026-12-30T23:23:44.024Z info
+✨ Read 4 files from the assets directory C:\Users\tomis\Downloads\lost-and-found\frontend\dist
+---
+
+--- 2026-12-30T23:23:44.026Z debug
+/assets
+---
+
+--- 2026-12-30T23:23:44.026Z debug
+/index.html
+---
+
+--- 2026-12-30T23:23:44.027Z debug
+/assets\index-CB1D7bXq.js
+---
+
+--- 2026-12-30T23:23:44.027Z debug
+/assets\index-CjYrZs8L.css
+---
+
+--- 2026-12-30T23:23:44.266Z log
+Total Upload: 185.64 KiB / gzip: 37.25 KiB
+---
+
+--- 2026-12-30T23:23:44.295Z log
+Your Worker has access to the following bindings:
+---
+
+--- 2026-12-30T23:23:44.297Z log
+Binding                                                            Resource         
+---
+
+--- 2026-12-30T23:23:44.298Z log
+env.DB (potomac-heights-lost-and-found-production)                 D1 Database      
+---
+
+--- 2026-12-30T23:23:44.300Z log
+env.PHOTOS (potomac-heights-lost-and-found-photos-production)      R2 Bucket        
+---
+
+--- 2026-12-30T23:23:44.302Z log
+
+---
+
+--- 2026-12-30T23:23:44.304Z log
+--dry-run: exiting now.
+---
+
+--- 2026-12-30T23:23:44.313Z debug
+Metrics dispatcher: Dispatching disabled - would have sent {"deviceId":"3247ec4d-38f0-4aee-be9d-044204d6a083","event":"deploy worker script","timestamp":1798673024313,"properties":{"amplitude_session_id":1798673024308,"amplitude_event_id":0,"wranglerVersion":"4.177.0","wranglerMajorVersion":4,"wranglerMinorVersion":177,"wranglerPatchVersion":0,"osPlatform":"Windows","osVersion":"Windows 11 Home","nodeVersion":22,"packageManager":"npm","isFirstUsage":false,"configFileType":"none","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":false,"agent":"codex","category":"Workers","os":"win32:x64","usesTypeScript":true,"durationMs":1000,"currentAgentSkillsInstalled":null}}.
+---
+
+--- 2026-12-30T23:23:44.329Z debug
+Metrics dispatcher: Dispatching disabled - would have sent {"deviceId":"3247ec4d-38f0-4aee-be9d-044204d6a083","event":"wrangler command completed","timestamp":1798673024328,"properties":{"amplitude_session_id":1798673023101,"amplitude_event_id":1,"wranglerVersion":"4.177.0","wranglerMajorVersion":4,"wranglerMinorVersion":177,"wranglerPatchVersion":0,"osPlatform":"Windows","osVersion":"Windows 11 Home","nodeVersion":22,"packageManager":"npm","isFirstUsage":false,"configFileType":"jsonc","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":true,"agent":"codex","argsUsed":["config","dryRun","outdir"],"argsCombination":"config, dryRun, outdir","sanitizedCommand":"deploy","sanitizedArgs":{"dryRun":true,"path":null},"durationMs":1586,"currentAgentSkillsInstalled":null}}.
+---

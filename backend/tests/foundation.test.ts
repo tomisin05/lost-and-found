@@ -8,6 +8,15 @@ const migration = readFileSync(
   new URL('../../database/migrations/0001_initial.sql', import.meta.url),
   'utf8',
 );
+const localSeed = readFileSync(
+  new URL('../../database/seeds/local.sql', import.meta.url),
+  'utf8',
+);
+const locationSeed = readFileSync(
+  new URL('../../database/seeds/locations.sql', import.meta.url),
+  'utf8',
+);
+const seed = localSeed + '\n' + locationSeed;
 function database() {
   const db = new DatabaseSync(':memory:');
   db.exec(migration);
@@ -49,8 +58,57 @@ describe('API foundation', () => {
     expect(response.status).toBe(503);
     expect((await response.json()).requestId).toBeTruthy();
   });
+  it('lists laundry and trash before other seeded locations', async () => {
+    const sqlite = new DatabaseSync(':memory:');
+    try {
+      sqlite.exec(migration);
+      sqlite.exec(seed);
+      const db = {
+        prepare: (sql: string) => ({
+          all: () => ({ results: sqlite.prepare(sql).all() }),
+        }),
+      } as unknown as D1Database;
+      const response = await app.request('/api/v1/locations', {}, { DB: db });
+      expect(response.status).toBe(200);
+      const { items } = (await response.json()) as {
+        items: { label: string; roomNumber: string | null }[];
+      };
+      expect(items).toHaveLength(172);
+      expect(items.slice(0, 7).every((item) => item.label === 'Laundry')).toBe(
+        true,
+      );
+      expect(items[7].label).toBe('Trash');
+      expect(items.some((item) => item.label === 'Room F538')).toBe(true);
+    } finally {
+      sqlite.close();
+    }
+  });
 });
 describe('SQL constraints', () => {
+  it('seeds one location per room plus shared spaces, repeatably', () => {
+    const db = new DatabaseSync(':memory:');
+    try {
+      db.exec(migration);
+      db.exec(seed);
+      db.exec(seed);
+      expect(
+        db
+          .prepare('SELECT count(*) AS count FROM locations WHERE active = 1')
+          .get()?.count,
+      ).toBe(172);
+      expect(
+        db.prepare("SELECT label FROM locations WHERE slug = 'ph-f538'").get()
+          ?.label,
+      ).toBe('Room F538');
+      expect(
+        db
+          .prepare("SELECT label FROM locations WHERE slug = 'ph-f232-laundry'")
+          .get()?.label,
+      ).toBe('Laundry');
+    } finally {
+      db.close();
+    }
+  });
   it('requires a found location but permits an unknown lost location', () => {
     const db = database();
     try {

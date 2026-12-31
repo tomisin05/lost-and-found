@@ -4,7 +4,7 @@ export const openApiDocument = {
     title: 'Potomac Heights Lost and Found API',
     version: '0.1.0',
     description:
-      'API foundation. Only health and locations are implemented. All PLANNED operations return 501 and do not mutate data. Staff authentication is not implemented. Swagger UI stores no credentials. Photo uploads and all product writes are future work.',
+      'Health, locations, public posts, photos and private responses are implemented. Staff operations remain planned.',
   },
   servers: [
     {
@@ -116,12 +116,11 @@ export const openApiDocument = {
     },
     '/api/v1/posts': {
       get: {
-        summary: 'Browse unresolved public posts [PLANNED]',
+        summary: 'Browse unresolved public posts',
         operationId: 'get__api_v1_posts',
         tags: ['Public'],
-        description:
-          'Contract only. This endpoint currently returns 501 NOT_IMPLEMENTED and performs no action.',
-        'x-implementation-status': 'planned',
+        description: 'Browse active-semester public posts, newest first.',
+        'x-implementation-status': 'implemented',
         responses: {
           '200': {
             description: 'Success',
@@ -157,8 +156,8 @@ export const openApiDocument = {
               },
             },
           },
-          '501': {
-            description: 'Not implemented yet',
+          '503': {
+            description: 'Database or photo storage unavailable',
             content: {
               'application/json': {
                 schema: {
@@ -242,12 +241,12 @@ export const openApiDocument = {
         ],
       },
       post: {
-        summary: 'Publish a post [PLANNED]',
+        summary: 'Publish a post with an optional photo',
         operationId: 'post__api_v1_posts',
         tags: ['Public'],
         description:
-          'Contract only. This endpoint currently returns 501 NOT_IMPLEMENTED and performs no action.',
-        'x-implementation-status': 'planned',
+          'Publish a post with one optional JPEG, PNG or WebP photo, up to 10 MB and 20 megapixels. Reuse the Idempotency-Key when retrying unchanged answers.',
+        'x-implementation-status': 'implemented',
         responses: {
           '201': {
             description: 'Success',
@@ -269,8 +268,8 @@ export const openApiDocument = {
               },
             },
           },
-          '501': {
-            description: 'Not implemented yet',
+          '503': {
+            description: 'Database or photo storage unavailable',
             content: {
               'application/json': {
                 schema: {
@@ -366,12 +365,11 @@ export const openApiDocument = {
     },
     '/api/v1/posts/{id}': {
       get: {
-        summary: 'Read a public post [PLANNED]',
+        summary: 'Read a public post',
         operationId: 'get__api_v1_posts_id',
         tags: ['Public'],
-        description:
-          'Contract only. This endpoint currently returns 501 NOT_IMPLEMENTED and performs no action.',
-        'x-implementation-status': 'planned',
+        description: 'Read a visible post from the active semester.',
+        'x-implementation-status': 'implemented',
         responses: {
           '200': {
             description: 'Success',
@@ -393,8 +391,8 @@ export const openApiDocument = {
               },
             },
           },
-          '501': {
-            description: 'Not implemented yet',
+          '503': {
+            description: 'Database or photo storage unavailable',
             content: {
               'application/json': {
                 schema: {
@@ -448,12 +446,12 @@ export const openApiDocument = {
     },
     '/api/v1/posts/{id}/photo': {
       get: {
-        summary: 'Read a visible photo [PLANNED]',
+        summary: 'Read a visible photo',
         operationId: 'get__api_v1_posts_id_photo',
         tags: ['Public'],
         description:
-          'Contract only. This endpoint currently returns 501 NOT_IMPLEMENTED and performs no action.',
-        'x-implementation-status': 'planned',
+          'Returns validated image bytes only for visible posts in the active semester, including resolved posts. Storage is private and responses are not cached.',
+        'x-implementation-status': 'implemented',
         responses: {
           '200': {
             description: 'Validated image bytes',
@@ -488,8 +486,8 @@ export const openApiDocument = {
               },
             },
           },
-          '501': {
-            description: 'Not implemented yet',
+          '503': {
+            description: 'Database or photo storage unavailable',
             content: {
               'application/json': {
                 schema: {
@@ -543,12 +541,12 @@ export const openApiDocument = {
     },
     '/api/v1/posts/{id}/responses': {
       post: {
-        summary: 'Submit a claim or finder response [PLANNED]',
+        summary: 'Submit a claim or finder response',
         operationId: 'post__api_v1_posts_id_responses',
         tags: ['Public'],
         description:
-          'Contract only. This endpoint currently returns 501 NOT_IMPLEMENTED and performs no action.',
-        'x-implementation-status': 'planned',
+          'Implemented. Private response details are never included in public post results.',
+        'x-implementation-status': 'implemented',
         responses: {
           '201': {
             description: 'Success',
@@ -577,8 +575,8 @@ export const openApiDocument = {
               },
             },
           },
-          '501': {
-            description: 'Not implemented yet',
+          '503': {
+            description: 'Database or photo storage unavailable',
             content: {
               'application/json': {
                 schema: {

@@ -1,8 +1,11 @@
 import { Hono } from 'hono';
 import { swaggerUI } from '@hono/swagger-ui';
 import { openApiDocument } from '@lost-found/contracts';
+import { registerPostRoutes } from './posts';
+import { registerResponseRoutes } from './responses';
+import { registerPhotoRoutes, cleanOrphanPhotos } from './photos';
 
-type Bindings = { DB?: D1Database };
+type Bindings = { DB?: D1Database; PHOTOS?: R2Bucket };
 const app = new Hono<{
   Bindings: Bindings;
   Variables: { requestId: string };
@@ -31,7 +34,7 @@ app.get('/api/v1/locations', async (c) => {
     );
   try {
     const { results } = await c.env.DB.prepare(
-      'SELECT id, slug, label, room_number AS roomNumber FROM locations WHERE active = 1 ORDER BY label, id',
+      "SELECT id, slug, label, room_number AS roomNumber FROM locations WHERE active = 1 ORDER BY CASE WHEN lower(label) = 'laundry' THEN 0 WHEN lower(label) = 'trash' THEN 1 ELSE 2 END, label, room_number, id",
     ).all();
     return c.json({ items: results });
   } catch {
@@ -45,6 +48,9 @@ app.get('/api/v1/locations', async (c) => {
     );
   }
 });
+registerPostRoutes(app);
+registerResponseRoutes(app);
+registerPhotoRoutes(app);
 for (const [path, methods] of Object.entries(openApiDocument.paths)) {
   for (const [method, operation] of Object.entries(methods)) {
     if (operation['x-implementation-status'] === 'planned') {
@@ -81,4 +87,8 @@ app.onError((_error, c) =>
     500,
   ),
 );
-export default app;
+export default Object.assign(app, {
+  async scheduled(_event: ScheduledController, env: Bindings) {
+    await cleanOrphanPhotos(env);
+  },
+});

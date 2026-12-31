@@ -1,7 +1,28 @@
 {
   "$schema": "../node_modules/wrangler/config-schema.json",
   "name": "potomac-heights-lost-and-found-api",
+  "account_id": "bc5c7a9e8b90aca0daf92137c562af21",
   "main": "src/index.ts",
+  "workers_dev": true,
   "compatibility_date": "2026-12-29",
+  "assets": {
+    "directory": "../frontend/dist",
+    "run_worker_first": ["/api/*"],
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "potomac-heights-lost-and-found-production",
+      "database_id": "c0634a1b-9bf2-48b9-adb4-5a8eb89bd763",
+      "migrations_dir": "../database/migrations",
+    },
+  ],
+  "r2_buckets": [
+    {
+      "binding": "PHOTOS",
+      "bucket_name": "potomac-heights-lost-and-found-photos-production",
+    },
+  ],
+  "triggers": { "crons": ["*/10 * * * *"] },
   "send_metrics": false,
 }

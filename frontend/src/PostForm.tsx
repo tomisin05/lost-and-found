@@ -15,6 +15,10 @@ const MAX_PHOTO_BYTES = 10_000_000;
 // Redrawing shrinks the upload and drops metadata such as GPS coordinates.
 async function preparePhoto(file: File): Promise<Blob> {
   const bitmap = await createImageBitmap(file);
+  if (bitmap.width * bitmap.height > 20_000_000) {
+    bitmap.close();
+    throw new Error('Photo exceeds 20 megapixels');
+  }
   const scale = Math.min(1, 2000 / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement('canvas');
   canvas.width = Math.max(1, Math.round(bitmap.width * scale));
@@ -197,7 +201,8 @@ export default function PostForm({ kind }: { kind: Kind }) {
             />
           </label>
           <small id="photo-help">
-            JPEG, PNG or WebP, up to 10 MB. Everyone can see it.
+            JPEG, PNG or WebP, up to 10 MB and 20 megapixels. Photos are resized
+            before uploading.
           </small>
           {photoError && (
             <p className="error" role="alert">

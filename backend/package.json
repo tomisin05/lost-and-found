@@ -8,13 +8,18 @@
     "typecheck": "tsc -p tsconfig.json",
     "build": "wrangler deploy --dry-run --outdir dist",
     "db:migrate": "wrangler d1 migrations apply DB --config wrangler.local.jsonc --local",
-    "db:seed": "wrangler d1 execute DB --config wrangler.local.jsonc --local --file ../database/seeds/local.sql",
+    "db:seed": "wrangler d1 execute DB --config wrangler.local.jsonc --local --file ../database/seeds/local.sql && wrangler d1 execute DB --config wrangler.local.jsonc --local --file ../database/seeds/locations.sql",
+    "db:migrate:production": "node scripts/check-production-config.mjs && wrangler d1 migrations apply DB --config wrangler.jsonc --remote",
+    "db:seed:production": "node scripts/check-production-config.mjs && wrangler d1 execute DB --config wrangler.jsonc --remote --file ../database/seeds/locations.sql",
+    "build:production": "npm --prefix ../frontend run build && wrangler deploy --config wrangler.jsonc --dry-run --outdir dist",
+    "deploy:production": "node scripts/check-production-config.mjs && npm --prefix ../frontend run build && wrangler deploy --config wrangler.jsonc",
     "test": "vitest run"
   },
   "dependencies": {
     "@hono/swagger-ui": "0.6.6",
     "@lost-found/contracts": "*",
-    "hono": "^4.10.0"
+    "hono": "^4.10.0",
+    "image-meta": "0.3.1"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20251201.0",

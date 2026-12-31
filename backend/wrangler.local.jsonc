@@ -1,4 +1,7 @@
 {
+  "r2_buckets": [
+    { "binding": "PHOTOS", "bucket_name": "lost-found-local-photos" },
+  ],
   "d1_databases": [
     {
       "binding": "DB",
@@ -11,5 +14,6 @@
   "name": "potomac-heights-lost-and-found-api-local",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-29",
+  "triggers": { "crons": ["*/10 * * * *"] },
   "send_metrics": false,
 }

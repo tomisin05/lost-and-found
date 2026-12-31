@@ -1,0 +1,646 @@
+
+--- 2026-12-30T23:31:40.758Z debug
+🪵  Writing logs to "C:\Users\tomis\Downloads\lost-and-found\.tmp-config\logs\wrangler-2026-12-30_23-31-40_757.log"
+---
+
+--- 2026-12-30T23:31:40.757Z debug
+.env file not found at "C:\Users\tomis\Downloads\lost-and-found\backend\.env". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-12-30T23:31:40.761Z debug
+.env file not found at "C:\Users\tomis\Downloads\lost-and-found\backend\.env.local". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-12-30T23:31:40.834Z log
+
+ ⛅️ wrangler 4.177.0
+────────────────────
+---
+
+--- 2026-12-30T23:31:41.076Z warn
+▲ [WARNING] USE `cf`, THE CLOUDFLARE CLI
+
+  `cf` 1.0 is now Cloudflare's recommended default CLI.
+  Use it alongside Wrangler for account and platform resource tasks, and find commands in plain language.
+  For Workers, `cf` offers typed configuration and reusable builds.
+  
+  Global install (`npm install -g cf@latest`) or read-only migration preview (`npx cf migrate --dry-run`).
+  Each option requires explicit user approval before running or installing `cf` or changing the project.
+  Read the docs at https://developers.cloudflare.com/cf/
+  Set WRANGLER_HIDE_BANNER=true to hide the Wrangler banner.
+
+
+---
+
+--- 2026-12-30T23:31:41.119Z debug
+Metrics dispatcher: Dispatching disabled - would have sent {"deviceId":"3247ec4d-38f0-4aee-be9d-044204d6a083","event":"wrangler command started","timestamp":1798673501119,"properties":{"amplitude_session_id":1798673501104,"amplitude_event_id":0,"wranglerVersion":"4.177.0","wranglerMajorVersion":4,"wranglerMinorVersion":177,"wranglerPatchVersion":0,"osPlatform":"Windows","osVersion":"Windows 11 Home","nodeVersion":22,"packageManager":"npm","isFirstUsage":false,"configFileType":"jsonc","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":true,"agent":"codex","argsUsed":["config"],"argsCombination":"config","sanitizedCommand":"deploy","sanitizedArgs":{"path":null},"currentAgentSkillsInstalled":null}}.
+---
+
+--- 2026-12-30T23:31:42.187Z debug
+Starting verifyWorkerMatchesCITag() with tag: undefined, name: potomac-heights-lost-and-found-api
+---
+
+--- 2026-12-30T23:31:42.188Z debug
+No WRANGLER_CI_MATCH_TAG variable provided, aborting verifyWorkerMatchesCITag()
+---
+
+--- 2026-12-30T23:31:42.257Z debug
+-- START CF API REQUEST: GET https://api.cloudflare.com/client/v4/accounts/bc5c7a9e8b90aca0daf92137c562af21/workers/services/potomac-heights-lost-and-found-api
+---
+
+--- 2026-12-30T23:31:42.262Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:42.264Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:42.264Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:42.264Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-12-30T23:31:42.787Z debug
+-- START CF API RESPONSE: Not Found 404
+---
+
+--- 2026-12-30T23:31:42.789Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:42.789Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:42.789Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-12-30T23:31:42.798Z debug
+-- START CF API REQUEST: GET https://api.cloudflare.com/client/v4/accounts/bc5c7a9e8b90aca0daf92137c562af21/workers/subdomain
+---
+
+--- 2026-12-30T23:31:42.798Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:42.798Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:42.799Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:42.799Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-12-30T23:31:43.175Z debug
+-- START CF API RESPONSE: OK 200
+---
+
+--- 2026-12-30T23:31:43.175Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:43.175Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:43.175Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-12-30T23:31:43.180Z debug
+-- START CF API REQUEST: GET https://api.cloudflare.com/client/v4/accounts/bc5c7a9e8b90aca0daf92137c562af21/workers/scripts/potomac-heights-lost-and-found-api/deployments
+---
+
+--- 2026-12-30T23:31:43.180Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:43.180Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:43.180Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:43.180Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-12-30T23:31:43.348Z debug
+-- START CF API RESPONSE: Not Found 404
+---
+
+--- 2026-12-30T23:31:43.348Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:43.348Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:43.348Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-12-30T23:31:43.353Z info
+🌀 Building list of assets...
+---
+
+--- 2026-12-30T23:31:43.356Z info
+✨ Read 4 files from the assets directory C:\Users\tomis\Downloads\lost-and-found\frontend\dist
+---
+
+--- 2026-12-30T23:31:43.357Z debug
+/assets
+---
+
+--- 2026-12-30T23:31:43.357Z debug
+/index.html
+---
+
+--- 2026-12-30T23:31:43.357Z debug
+/assets\index-CB1D7bXq.js
+---
+
+--- 2026-12-30T23:31:43.357Z debug
+/assets\index-CjYrZs8L.css
+---
+
+--- 2026-12-30T23:31:43.385Z info
+🌀 Starting asset upload...
+---
+
+--- 2026-12-30T23:31:43.393Z debug
+-- START CF API REQUEST: POST https://api.cloudflare.com/client/v4/accounts/bc5c7a9e8b90aca0daf92137c562af21/workers/scripts/potomac-heights-lost-and-found-api/assets-upload-session
+---
+
+--- 2026-12-30T23:31:43.393Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:43.393Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:43.393Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:43.393Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-12-30T23:31:44.777Z debug
+-- START CF API RESPONSE: OK 200
+---
+
+--- 2026-12-30T23:31:44.777Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:44.777Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:44.777Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-12-30T23:31:44.778Z info
+🌀 Found 3 new or modified static assets to upload. Proceeding with upload...
+---
+
+--- 2026-12-30T23:31:44.779Z info
++ /index.html
+---
+
+--- 2026-12-30T23:31:44.780Z info
++ /assets/index-CjYrZs8L.css
+---
+
+--- 2026-12-30T23:31:44.780Z info
++ /assets/index-CB1D7bXq.js
+---
+
+--- 2026-12-30T23:31:44.796Z debug
+-- START CF API REQUEST: POST https://api.cloudflare.com/client/v4/accounts/bc5c7a9e8b90aca0daf92137c562af21/workers/assets/upload?base64=true
+---
+
+--- 2026-12-30T23:31:44.797Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:44.797Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:44.797Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:44.797Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-12-30T23:31:44.808Z debug
+-- START CF API REQUEST: POST https://api.cloudflare.com/client/v4/accounts/bc5c7a9e8b90aca0daf92137c562af21/workers/assets/upload?base64=true
+---
+
+--- 2026-12-30T23:31:44.808Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:44.808Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:44.808Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:44.808Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-12-30T23:31:44.832Z debug
+-- START CF API REQUEST: POST https://api.cloudflare.com/client/v4/accounts/bc5c7a9e8b90aca0daf92137c562af21/workers/assets/upload?base64=true
+---
+
+--- 2026-12-30T23:31:44.832Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:44.833Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:44.833Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:44.833Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-12-30T23:31:45.438Z debug
+-- START CF API RESPONSE: Accepted 202
+---
+
+--- 2026-12-30T23:31:45.438Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:45.438Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:45.438Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-12-30T23:31:45.439Z info
+Uploaded 1 of 3 assets
+---
+
+--- 2026-12-30T23:31:45.440Z debug
+✨ /index.html
+---
+
+--- 2026-12-30T23:31:45.452Z debug
+-- START CF API RESPONSE: Accepted 202
+---
+
+--- 2026-12-30T23:31:45.453Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:45.453Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:45.453Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-12-30T23:31:45.453Z info
+Uploaded 2 of 3 assets
+---
+
+--- 2026-12-30T23:31:45.453Z debug
+✨ /assets/index-CjYrZs8L.css
+---
+
+--- 2026-12-30T23:31:45.525Z debug
+-- START CF API RESPONSE: Created 201
+---
+
+--- 2026-12-30T23:31:45.525Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:45.525Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:45.525Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-12-30T23:31:45.526Z info
+Uploaded 3 of 3 assets
+---
+
+--- 2026-12-30T23:31:45.526Z debug
+✨ /assets/index-CB1D7bXq.js
+---
+
+--- 2026-12-30T23:31:45.526Z log
+✨ Success! Uploaded 3 files (0.74 sec)
+
+---
+
+--- 2026-12-30T23:31:45.582Z log
+Total Upload: 185.64 KiB / gzip: 37.25 KiB
+---
+
+--- 2026-12-30T23:31:45.588Z debug
+-- START CF API REQUEST: GET https://api.cloudflare.com/client/v4/accounts/bc5c7a9e8b90aca0daf92137c562af21/workers/scripts/potomac-heights-lost-and-found-api/settings
+---
+
+--- 2026-12-30T23:31:45.588Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:45.588Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:45.588Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:45.588Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-12-30T23:31:45.828Z debug
+-- START CF API RESPONSE: Not Found 404
+---
+
+--- 2026-12-30T23:31:45.829Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:45.829Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:45.829Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-12-30T23:31:45.830Z debug
+No settings found
+---
+
+--- 2026-12-30T23:31:45.838Z debug
+-- START CF API REQUEST: GET https://api.cloudflare.com/client/v4/accounts/bc5c7a9e8b90aca0daf92137c562af21/r2/buckets/potomac-heights-lost-and-found-photos-production
+---
+
+--- 2026-12-30T23:31:45.838Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:45.839Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:45.839Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:45.839Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-12-30T23:31:46.231Z debug
+-- START CF API RESPONSE: OK 200
+---
+
+--- 2026-12-30T23:31:46.231Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:46.231Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:46.231Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-12-30T23:31:46.243Z debug
+-- START CF API REQUEST: PUT https://api.cloudflare.com/client/v4/accounts/bc5c7a9e8b90aca0daf92137c562af21/workers/scripts/potomac-heights-lost-and-found-api
+---
+
+--- 2026-12-30T23:31:46.243Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:46.243Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:46.243Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:46.243Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-12-30T23:31:47.212Z debug
+-- START CF API RESPONSE: OK 200
+---
+
+--- 2026-12-30T23:31:47.213Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:47.213Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:47.213Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-12-30T23:31:47.214Z log
+Worker Startup Time: 4 ms
+---
+
+--- 2026-12-30T23:31:47.216Z log
+Your Worker has access to the following bindings:
+---
+
+--- 2026-12-30T23:31:47.217Z log
+Binding                                                            Resource         
+---
+
+--- 2026-12-30T23:31:47.217Z log
+env.DB (potomac-heights-lost-and-found-production)                 D1 Database      
+---
+
+--- 2026-12-30T23:31:47.217Z log
+env.PHOTOS (potomac-heights-lost-and-found-photos-production)      R2 Bucket        
+---
+
+--- 2026-12-30T23:31:47.217Z log
+
+---
+
+--- 2026-12-30T23:31:47.217Z log
+Uploaded potomac-heights-lost-and-found-api (4.04 sec)
+---
+
+--- 2026-12-30T23:31:47.224Z debug
+-- START CF API REQUEST: GET https://api.cloudflare.com/client/v4/accounts/bc5c7a9e8b90aca0daf92137c562af21/workers/workers/potomac-heights-lost-and-found-api
+---
+
+--- 2026-12-30T23:31:47.224Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:47.224Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:47.224Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:47.224Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-12-30T23:31:47.492Z debug
+-- START CF API RESPONSE: OK 200
+---
+
+--- 2026-12-30T23:31:47.493Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:47.493Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:47.493Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-12-30T23:31:47.499Z debug
+-- START CF API REQUEST: POST https://api.cloudflare.com/client/v4/accounts/bc5c7a9e8b90aca0daf92137c562af21/workers/scripts/potomac-heights-lost-and-found-api/subdomain
+---
+
+--- 2026-12-30T23:31:47.499Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:47.499Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:47.499Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:47.499Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-12-30T23:31:47.798Z debug
+-- START CF API RESPONSE: OK 200
+---
+
+--- 2026-12-30T23:31:47.799Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:47.799Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:47.799Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-12-30T23:31:47.804Z debug
+-- START CF API REQUEST: PUT https://api.cloudflare.com/client/v4/accounts/bc5c7a9e8b90aca0daf92137c562af21/workers/scripts/potomac-heights-lost-and-found-api/schedules
+---
+
+--- 2026-12-30T23:31:47.804Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:47.805Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:47.805Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:47.805Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-12-30T23:31:48.114Z debug
+-- START CF API RESPONSE: OK 200
+---
+
+--- 2026-12-30T23:31:48.115Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:48.115Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:48.115Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-12-30T23:31:48.116Z log
+Deployed potomac-heights-lost-and-found-api triggers (0.90 sec)
+---
+
+--- 2026-12-30T23:31:48.116Z log
+  https://potomac-heights-lost-and-found-api.mason-access.workers.dev
+---
+
+--- 2026-12-30T23:31:48.116Z log
+  schedule: */10 * * * *
+---
+
+--- 2026-12-30T23:31:48.117Z log
+Current Version ID: 761ad309-a83a-4874-8be8-3c8053800421
+---
+
+--- 2026-12-30T23:31:48.127Z debug
+Metrics dispatcher: Dispatching disabled - would have sent {"deviceId":"3247ec4d-38f0-4aee-be9d-044204d6a083","event":"deploy worker script","timestamp":1798673508127,"properties":{"amplitude_session_id":1798673508118,"amplitude_event_id":0,"wranglerVersion":"4.177.0","wranglerMajorVersion":4,"wranglerMinorVersion":177,"wranglerPatchVersion":0,"osPlatform":"Windows","osVersion":"Windows 11 Home","nodeVersion":22,"packageManager":"npm","isFirstUsage":false,"configFileType":"none","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":false,"agent":"codex","category":"Workers","os":"win32:x64","usesTypeScript":true,"durationMs":6831,"assetUploadDurationMs":744,"assetUploadIsBulk":true,"assetUploadFileCount":3,"assetUploadTotalBytes":233647,"currentAgentSkillsInstalled":null}}.
+---
+
+--- 2026-12-30T23:31:48.131Z debug
+Metrics dispatcher: Dispatching disabled - would have sent {"deviceId":"3247ec4d-38f0-4aee-be9d-044204d6a083","event":"wrangler command completed","timestamp":1798673508131,"properties":{"amplitude_session_id":1798673501104,"amplitude_event_id":1,"wranglerVersion":"4.177.0","wranglerMajorVersion":4,"wranglerMinorVersion":177,"wranglerPatchVersion":0,"osPlatform":"Windows","osVersion":"Windows 11 Home","nodeVersion":22,"packageManager":"npm","isFirstUsage":false,"configFileType":"jsonc","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":true,"agent":"codex","argsUsed":["config"],"argsCombination":"config","sanitizedCommand":"deploy","sanitizedArgs":{"path":null},"durationMs":7358,"currentAgentSkillsInstalled":null}}.
+---

@@ -1,0 +1,54 @@
+
+--- 2026-12-30T23:32:39.345Z debug
+🪵  Writing logs to "C:\Users\tomis\Downloads\lost-and-found\.tmp-config\logs\wrangler-2026-12-30_23-32-39_344.log"
+---
+
+--- 2026-12-30T23:32:39.345Z debug
+.env file not found at "C:\Users\tomis\Downloads\lost-and-found\.env". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-12-30T23:32:39.348Z debug
+.env file not found at "C:\Users\tomis\Downloads\lost-and-found\.env.local". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-12-30T23:32:39.366Z log
+
+ ⛅️ wrangler 4.177.0
+────────────────────
+---
+
+--- 2026-12-30T23:32:39.534Z warn
+▲ [WARNING] USE `cf`, THE CLOUDFLARE CLI
+
+  `cf` 1.0 is now Cloudflare's recommended default CLI.
+  Use it alongside Wrangler for account and platform resource tasks, and find commands in plain language.
+  For Workers, `cf` offers typed configuration and reusable builds.
+  
+  Global install (`npm install -g cf@latest`) or read-only migration preview (`npx cf migrate --dry-run`).
+  Each option requires explicit user approval before running or installing `cf` or changing the project.
+  Read the docs at https://developers.cloudflare.com/cf/
+  Set WRANGLER_HIDE_BANNER=true to hide the Wrangler banner.
+
+
+---
+
+--- 2026-12-30T23:32:39.535Z log
+Resource location: remote 
+
+---
+
+--- 2026-12-30T23:32:39.569Z log
+Deleting object "220fc7ad-9b12-43d0-937a-0c58818ff798" from bucket "potomac-heights-lost-and-found-photos-production".
+---
+
+--- 2026-12-30T23:32:39.579Z debug
+Metrics dispatcher: Posting data {"deviceId":"3247ec4d-38f0-4aee-be9d-044204d6a083","event":"wrangler command started","timestamp":1798673559579,"properties":{"amplitude_session_id":1798673559557,"amplitude_event_id":0,"wranglerVersion":"4.177.0","wranglerMajorVersion":4,"wranglerMinorVersion":177,"wranglerPatchVersion":0,"osPlatform":"Windows","osVersion":"Windows 11 Home","nodeVersion":22,"isFirstUsage":false,"configFileType":"none","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":false,"agent":"codex","argsUsed":["remote"],"argsCombination":"remote","sanitizedCommand":"r2 object delete","sanitizedArgs":{"remote":true},"currentAgentSkillsInstalled":false}}
+---
+
+--- 2026-12-30T23:32:40.205Z log
+Delete complete.
+---
+
+--- 2026-12-30T23:32:40.208Z debug
+Metrics dispatcher: Posting data {"deviceId":"3247ec4d-38f0-4aee-be9d-044204d6a083","event":"wrangler command completed","timestamp":1798673560208,"properties":{"amplitude_session_id":1798673559557,"amplitude_event_id":1,"wranglerVersion":"4.177.0","wranglerMajorVersion":4,"wranglerMinorVersion":177,"wranglerPatchVersion":0,"osPlatform":"Windows","osVersion":"Windows 11 Home","nodeVersion":22,"isFirstUsage":false,"configFileType":"none","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":false,"agent":"codex","argsUsed":["remote"],"argsCombination":"remote","sanitizedCommand":"r2 object delete","sanitizedArgs":{"remote":true},"durationMs":853,"currentAgentSkillsInstalled":false}}
+---

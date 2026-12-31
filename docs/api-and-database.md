@@ -4,7 +4,7 @@
 
 Run npm run db:migrate, npm run db:seed, then npm run dev. Open http://127.0.0.1:5173/api/docs or http://127.0.0.1:8787/api/docs. The Swagger UI offers Try it out and loads assets from a CDN. The OpenAPI JSON is at /api/openapi.json.
 
-Health and locations are implemented. Every PLANNED operation returns 501 NOT_IMPLEMENTED and performs no action. Authentication is not implemented and no admin credential is configured. Planned endpoints do not expose private data. Their contracts describe future behavior, not current runtime validation. No email endpoints exist.
+Health, locations, and public post creation, photos, private responses, feed and detail are implemented. Every PLANNED operation returns 501 NOT_IMPLEMENTED and performs no action. Authentication is not implemented and no admin credential is configured. Planned endpoints do not expose private data. Their contracts describe future behavior, not current runtime validation. No email endpoints exist.
 
 ## Endpoint inventory
 
@@ -14,11 +14,11 @@ All paths below use /api/v1 except the health endpoint.
 | ------------------------------- | ----------------------------------------------- | ----------------------- |
 | GET /api/health                 | Runtime health; no database check               | Implemented             |
 | GET /locations                  | Active location dropdown                        | Implemented, SQL-backed |
-| GET /posts                      | Filtered, paginated feed                        | Planned                 |
-| POST /posts                     | Publish with optional photo and idempotency key | Planned                 |
-| GET /posts/{id}                 | Public detail without email                     | Planned                 |
-| GET /posts/{id}/photo           | Visible photo                                   | Planned                 |
-| POST /posts/{id}/responses      | Claim or finder response                        | Planned                 |
+| GET /posts                      | Filtered, paginated feed                        | Implemented             |
+| POST /posts                     | Publish with optional photo and idempotency key | Implemented             |
+| GET /posts/{id}                 | Public detail without email                     | Implemented             |
+| GET /posts/{id}/photo           | Visible photo                                   | Implemented             |
+| POST /posts/{id}/responses      | Claim or finder response                        | Implemented             |
 | POST /admin/login               | Shared staff login                              | Planned                 |
 | POST /admin/logout              | End session                                     | Planned                 |
 | GET /admin/session              | Session and CSRF token                          | Planned                 |
@@ -56,12 +56,12 @@ erDiagram
   posts o|--o{ staff_events : records
 ```
 
-The migration enforces foreign keys, enums, required found locations, at most one active semester, 10 MB photo limits, dimensions, unique photos and response compatibility. Responses to hidden, resolved or inactive-semester posts are rejected. Full email syntax, date validation, authorization, file decoding and rate limiting belong in future route implementation. SQL email checks do not verify mailbox ownership.
+The migration enforces foreign keys, enums, required found locations, at most one active semester, 10 MB photo limits, dimensions, unique photos and response compatibility. Responses to hidden, resolved or inactive-semester posts are rejected. Public routes validate email syntax, dates, photo headers/container structure and response compatibility. Full image decoding, staff authorization and rate limiting remain future work. SQL email checks do not verify mailbox ownership.
 
 Deleting media, including by post cascade, queues its object key for cleanup. Photos will live in R2, not SQL. The cleanup queue exists, but its R2 processing worker is not implemented. Reset completion must wait for cleanup and expose its status through reset_jobs.
 
 ## Local configuration and verification
 
-wrangler.local.jsonc uses a deliberately local-only ID. Migration and seed commands explicitly use --local. No cloud database was created, and deployment configuration remains separate. The repeatable local seed creates a development semester and TEST ONLY - Common space. It contains no real room numbers, identities or posts. Real locations come from the owner's inventory.
+wrangler.local.jsonc uses a deliberately local-only ID. Local migration and seed commands explicitly use --local. A separate production D1 database is bound in wrangler.jsonc; its initial migration and location seed have been applied, and Spring 2027 (`spring-2027`) is its active semester. The production site and API are deployed at https://potomac-heights-lost-and-found-api.mason-access.workers.dev. Its private R2 photo bucket is bound as PHOTOS. A temporary production upload/response smoke test passed and its records and object were removed. The local seed creates a development semester; the separate locations seed contains the owner's Potomac Heights inventory: 128 room spaces collapsed to room level and 44 shared spaces. The local seed deactivates the old test placeholder. The locations endpoint lists laundry rooms first, then trash rooms, then all other spaces. No identities or posts are seeded.
 
 Add numbered migrations for later schema changes. Do not edit migrations after they are shared/applied to real environments. Tests check SQL constraints and media cleanup with in-memory SQLite, and CI also runs the migration against local D1. API tests check health, docs, missing-database errors and all planned routes. No product screens are added in this stage.

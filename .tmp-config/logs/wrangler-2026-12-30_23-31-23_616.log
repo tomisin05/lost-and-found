@@ -1,0 +1,146 @@
+
+--- 2026-12-30T23:31:23.617Z debug
+🪵  Writing logs to "C:\Users\tomis\Downloads\lost-and-found\.tmp-config\logs\wrangler-2026-12-30_23-31-23_616.log"
+---
+
+--- 2026-12-30T23:31:23.617Z debug
+.env file not found at "C:\Users\tomis\Downloads\lost-and-found\backend\.env". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-12-30T23:31:23.620Z debug
+.env file not found at "C:\Users\tomis\Downloads\lost-and-found\backend\.env.local". Continuing... For more details, refer to https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+---
+
+--- 2026-12-30T23:31:23.642Z log
+
+ ⛅️ wrangler 4.177.0
+────────────────────
+---
+
+--- 2026-12-30T23:31:23.812Z warn
+▲ [WARNING] USE `cf`, THE CLOUDFLARE CLI
+
+  `cf` 1.0 is now Cloudflare's recommended default CLI.
+  Use it alongside Wrangler for account and platform resource tasks, and find commands in plain language.
+  For Workers, `cf` offers typed configuration and reusable builds.
+  
+  Global install (`npm install -g cf@latest`) or read-only migration preview (`npx cf migrate --dry-run`).
+  Each option requires explicit user approval before running or installing `cf` or changing the project.
+  Read the docs at https://developers.cloudflare.com/cf/
+  Set WRANGLER_HIDE_BANNER=true to hide the Wrangler banner.
+
+
+---
+
+--- 2026-12-30T23:31:23.813Z log
+Resource location: remote 
+
+---
+
+--- 2026-12-30T23:31:23.838Z debug
+Metrics dispatcher: Dispatching disabled - would have sent {"deviceId":"3247ec4d-38f0-4aee-be9d-044204d6a083","event":"wrangler command started","timestamp":1798673483838,"properties":{"amplitude_session_id":1798673483830,"amplitude_event_id":0,"wranglerVersion":"4.177.0","wranglerMajorVersion":4,"wranglerMinorVersion":177,"wranglerPatchVersion":0,"osPlatform":"Windows","osVersion":"Windows 11 Home","nodeVersion":22,"packageManager":"npm","isFirstUsage":false,"configFileType":"jsonc","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":true,"agent":"codex","argsUsed":["config","remote"],"argsCombination":"config, remote","sanitizedCommand":"d1 migrations apply","sanitizedArgs":{"remote":true},"currentAgentSkillsInstalled":null}}.
+---
+
+--- 2026-12-30T23:31:23.845Z log
+🌀 Executing on remote database DB (c0634a1b-9bf2-48b9-adb4-5a8eb89bd763):
+---
+
+--- 2026-12-30T23:31:23.846Z log
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+---
+
+--- 2026-12-30T23:31:23.855Z debug
+-- START CF API REQUEST: POST https://api.cloudflare.com/client/v4/accounts/bc5c7a9e8b90aca0daf92137c562af21/d1/database/c0634a1b-9bf2-48b9-adb4-5a8eb89bd763/query
+---
+
+--- 2026-12-30T23:31:23.856Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:23.856Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:23.857Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:23.857Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-12-30T23:31:24.229Z debug
+-- START CF API RESPONSE: OK 200
+---
+
+--- 2026-12-30T23:31:24.230Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:24.230Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:24.230Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-12-30T23:31:24.233Z log
+🚣 Executed 1 command in 0.18ms
+---
+
+--- 2026-12-30T23:31:24.239Z log
+🌀 Executing on remote database DB (c0634a1b-9bf2-48b9-adb4-5a8eb89bd763):
+---
+
+--- 2026-12-30T23:31:24.239Z log
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+---
+
+--- 2026-12-30T23:31:24.246Z debug
+-- START CF API REQUEST: POST https://api.cloudflare.com/client/v4/accounts/bc5c7a9e8b90aca0daf92137c562af21/d1/database/c0634a1b-9bf2-48b9-adb4-5a8eb89bd763/query
+---
+
+--- 2026-12-30T23:31:24.246Z debug
+QUERY STRING: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:24.246Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:24.246Z debug
+INIT: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:24.246Z debug
+-- END CF API REQUEST
+---
+
+--- 2026-12-30T23:31:24.346Z debug
+-- START CF API RESPONSE: OK 200
+---
+
+--- 2026-12-30T23:31:24.347Z debug
+HEADERS: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:24.347Z debug
+RESPONSE: omitted; set WRANGLER_LOG_SANITIZE=false to include sanitized data
+---
+
+--- 2026-12-30T23:31:24.347Z debug
+-- END CF API RESPONSE
+---
+
+--- 2026-12-30T23:31:24.347Z log
+🚣 Executed 1 command in 0.16ms
+---
+
+--- 2026-12-30T23:31:24.353Z log
+✅ No migrations to apply!
+---
+
+--- 2026-12-30T23:31:24.356Z debug
+Metrics dispatcher: Dispatching disabled - would have sent {"deviceId":"3247ec4d-38f0-4aee-be9d-044204d6a083","event":"wrangler command completed","timestamp":1798673484356,"properties":{"amplitude_session_id":1798673483830,"amplitude_event_id":1,"wranglerVersion":"4.177.0","wranglerMajorVersion":4,"wranglerMinorVersion":177,"wranglerPatchVersion":0,"osPlatform":"Windows","osVersion":"Windows 11 Home","nodeVersion":22,"packageManager":"npm","isFirstUsage":false,"configFileType":"jsonc","isCI":false,"isPagesCI":false,"isWorkersCI":false,"isInteractive":false,"hasAssets":true,"agent":"codex","argsUsed":["config","remote"],"argsCombination":"config, remote","sanitizedCommand":"d1 migrations apply","sanitizedArgs":{"remote":true},"durationMs":730,"currentAgentSkillsInstalled":null}}.
+---
